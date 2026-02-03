@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeRoast - Get Roasted Before You Get Ghosted</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Upload your resume and get brutally honest AI feedback. Find out why recruiters are ghosting you before it's too late.">
+    <meta name="keywords" content="resume review, AI resume, resume feedback, job search, ATS, resume roast">
+    <meta name="author" content="ResumeRoast">
+    
+    <!-- Open Graph / Social Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://resumeroast.ai/">
+    <meta property="og:title" content="ResumeRoast - Get Roasted Before You Get Ghosted 🔥">
+    <meta property="og:description" content="AI roasts your resume so recruiters don't have to. Find out why you're not getting callbacks.">
+    <meta property="og:image" content="https://resumeroast.ai/og-image.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ResumeRoast - Get Roasted Before You Get Ghosted 🔥">
+    <meta name="twitter:description" content="AI roasts your resume so recruiters don't have to.">
+    <meta name="twitter:image" content="https://resumeroast.ai/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="fire-particle"></div>
+        <div class="fire-particle"></div>
+        <div class="fire-particle"></div>
+        <div class="fire-particle"></div>
+        <div class="fire-particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🔥</span>
+            <span class="brand-text">ResumeRoast</span>
+        </div>
+        <div class="nav-stats">
+            <span class="stat-counter" id="roastCounter">
+                <span class="counter-number">247,892</span>
+                <span class="counter-label">resumes roasted</span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero-section">
+        <div class="hero-content">
+            <div class="badge-container">
+                <span class="badge">🎯 Brutally Honest</span>
+                <span class="badge">⚡ 30 Second Analysis</span>
+                <span class="badge">💀 No Mercy Mode</span>
+            </div>
+            
+            <h1 class="hero-title">
+                Get <span class="gradient-text">Roasted</span> Before<br>
+                You Get <span class="strikethrough">Ghosted</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Upload your resume. Get brutally honest AI feedback.<br>
+                Find out why recruiters are ghosting you.
+            </p>
+
+            <!-- Upload Zone -->
+            <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx" hidden>
+                <div class="upload-content" id="uploadContent">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-text">
+                        <span class="upload-main">Drop your resume here</span>
+                        <span class="upload-sub">or click to upload (PDF, DOC, DOCX)</span>
+                    </div>
+                    <button class="upload-btn" id="uploadBtn">
+                        <span>🔥 Roast My Resume</span>
+                    </button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" hidden>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Analyzing your resume...</span>
+                </div>
+            </div>
+
+            <!-- Roast Level Selector -->
+            <div class="roast-level-container">
+                <span class="level-label">Roast Level:</span>
+                <div class="level-selector">
+                    <button class="level-btn" data-level="mild">🌶️ Mild</button>
+                    <button class="level-btn active" data-level="medium">🌶️🌶️ Medium</button>
+                    <button class="level-btn" data-level="savage">💀 Savage</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Results Section (Hidden Initially) -->
+    <section class="results-section" id="resultsSection" hidden>
+        <div class="results-container">
+            <!-- Roast Card -->
+            <div class="roast-card" id="roastCard">
+                <div class="roast-header">
+                    <div class="roast-badge">🔥 RESUME ROASTED</div>
+                    <div class="roast-level-display" id="roastLevelDisplay">MEDIUM ROAST</div>
+                </div>
+                
+                <div class="roast-score-container">
+                    <div class="score-circle" id="scoreCircle">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="score-bg" cx="50" cy="50" r="45"/>
+                            <circle class="score-fill" cx="50" cy="50" r="45" id="scoreFill"/>
+                        </svg>
+                        <div class="score-value" id="scoreValue">42</div>
+                        <div class="score-label">HIREABILITY</div>
+                    </div>
+                </div>
+
+                <div class="roast-content" id="roastContent">
+                    <!-- Dynamic roast content goes here -->
+                </div>
+
+                <div class="roast-tags" id="roastTags">
+                    <!-- Dynamic tags go here -->
+                </div>
+
+                <div class="roast-footer">
+                    <span class="roast-watermark">resumeroast.ai</span>
+                    <span class="roast-date" id="roastDate"></span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn primary" id="shareTwitter">
+                    <span>🐦</span> Share on X
+                </button>
+                <button class="action-btn secondary" id="downloadCard">
+                    <span>📥</span> Download Card
+                </button>
+                <button class="action-btn secondary" id="copyLink">
+                    <span>🔗</span> Copy Link
+                </button>
+            </div>
+
+            <!-- Get Fixes CTA -->
+            <div class="fixes-cta">
+                <div class="cta-content">
+                    <h3>Want the <span class="gradient-text">detailed fixes</span>?</h3>
+                    <p>Get a line-by-line breakdown of what to fix, plus ATS optimization tips.</p>
+                    <form class="email-form" id="emailForm">
+                        <input type="email" placeholder="Enter your email" required id="emailInput">
+                        <button type="submit" class="submit-btn">Get Free Fixes</button>
+                    </form>
+                    <span class="privacy-note">No spam, ever. Unsubscribe anytime.</span>
+                </div>
+            </div>
+
+            <!-- Referral Section -->
+            <div class="referral-section">
+                <div class="referral-content">
+                    <span class="referral-icon">🎁</span>
+                    <div class="referral-text">
+                        <strong>Roast a friend, unlock Savage mode free</strong>
+                        <span>Share your unique link and when they get roasted, you both win.</span>
+                    </div>
+                    <div class="referral-link-container">
+                        <input type="text" readonly id="referralLink" value="resumeroast.ai/r/abc123">
+                        <button class="copy-btn" id="copyReferral">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Try Again -->
+            <button class="try-again-btn" id="tryAgainBtn">
+                🔥 Roast Another Resume
+            </button>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="social-proof" id="socialProof">
+        <h2 class="section-title">Recent Roasts 🔥</h2>
+        <div class="roasts-feed" id="roastsFeed">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 class="section-title">Why Get Roasted?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">💀</span>
+                <h3>Brutal Honesty</h3>
+                <p>No sugar-coating. Find out exactly why recruiters are swiping left on your resume.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <h3>ATS-Aware</h3>
+                <p>We check if your resume will even make it past the robots before humans reject you.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>30 Seconds</h3>
+                <p>Get your roast faster than a recruiter takes to reject you. Way faster, actually.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📈</span>
+                <h3>Actually Helpful</h3>
+                <p>Behind every roast is actionable advice. We're harsh because we care. Kind of.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">Is this actually helpful or just mean?</button>
+                <div class="faq-answer">
+                    <p>Both. We're brutally honest but every roast comes with real, actionable feedback. Think of it as tough love from an AI that's seen thousands of resumes.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What happens to my resume data?</button>
+                <div class="faq-answer">
+                    <p>We analyze it, roast it, and delete it within 24 hours. We don't sell your data or train AI on your embarrassing bullet points. Promise.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Why is my score so low?</button>
+                <div class="faq-answer">
+                    <p>We grade on a curve of what actually gets interviews, not what you think is good. Most resumes are... not good. That's why you're here.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use this for someone else's resume?</button>
+                <div class="faq-answer">
+                    <p>Absolutely. Roast your friend, your enemy, your ex's new partner. We don't judge (we just roast).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="brand-icon">🔥</span>
+                <span class="brand-text">ResumeRoast</span>
+            </div>
+            <p class="footer-tagline">Get roasted before you get ghosted.</p>
+            <div class="footer-links">
+                <a href="#" id="twitterLink">Twitter</a>
+                <a href="#" id="privacyLink">Privacy</a>
+                <a href="#" id="termsLink">Terms</a>
+            </div>
+            <p class="footer-copy">© 2026 ResumeRoast. Made with 🔥 and questionable life choices.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
